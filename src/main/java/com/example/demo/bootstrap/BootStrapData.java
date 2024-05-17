@@ -39,33 +39,65 @@ public class BootStrapData implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-       /*
-        OutsourcedPart o= new OutsourcedPart();
-        o.setCompanyName("Western Governors University");
-        o.setName("out test");
-        o.setInv(5);
-        o.setPrice(20.0);
-        o.setId(100L);
-        outsourcedPartRepository.save(o);
-        OutsourcedPart thePart=null;
-        List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
-        for(OutsourcedPart part:outsourcedParts){
-            if(part.getName().equals("out test"))thePart=part;
+        if (outsourcedPartRepository.count() == 0) {
+            OutsourcedPart motherboard = new OutsourcedPart();
+            motherboard.setCompanyName("Western Governors University");
+            motherboard.setName("motherboard");
+            motherboard.setInv(5);
+            motherboard.setPrice(358.0);
+            motherboard.setId(100L);
+            outsourcedPartRepository.save(motherboard);
+
+            OutsourcedPart privacyscreen = new OutsourcedPart();
+            privacyscreen.setCompanyName("Western Governors University");
+            privacyscreen.setName("privacy screen");
+            privacyscreen.setInv(5);
+            privacyscreen.setPrice(20.0);
+            privacyscreen.setId(200L);
+            outsourcedPartRepository.save(privacyscreen);
+
+            OutsourcedPart charger = new OutsourcedPart();
+            charger.setCompanyName("Western Governors University");
+            charger.setName("charger");
+            charger.setInv(5);
+            charger.setPrice(18.0);
+            charger.setId(300L);
+            outsourcedPartRepository.save(charger);
+
+            OutsourcedPart keyboard = new OutsourcedPart();
+            keyboard.setCompanyName("Western Governors University");
+            keyboard.setName("keyboard");
+            keyboard.setInv(5);
+            keyboard.setPrice(67.0);
+            keyboard.setId(400L);
+            outsourcedPartRepository.save(keyboard);
+
+            OutsourcedPart ssd = new OutsourcedPart();
+            ssd.setCompanyName("Western Governors University");
+            ssd.setName("ssd");
+            ssd.setInv(5);
+            ssd.setPrice(355.0);
+            ssd.setId(500L);
+            outsourcedPartRepository.save(ssd);
+
+            List<OutsourcedPart> outsourcedParts = (List<OutsourcedPart>) outsourcedPartRepository.findAll();
+            for (OutsourcedPart part : outsourcedParts) {
+                System.out.println(part.getName() + " " + part.getCompanyName());
+            }
         }
 
-        System.out.println(thePart.getCompanyName());
-        */
-        List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
-        for(OutsourcedPart part:outsourcedParts){
-            System.out.println(part.getName()+" "+part.getCompanyName());
+        if (productRepository.count() == 0) {
+            Product lenovo = new Product("lenovo", 1300.0, 15);
+            Product dell = new Product("dell", 900.0, 15);
+            Product asus = new Product("asus", 1900.0, 15);
+            Product alienware = new Product("alienware", 2000.0, 15);
+            Product macbook = new Product("macbook", 1500.0, 15);
+            productRepository.save(lenovo);
+            productRepository.save(dell);
+            productRepository.save(asus);
+            productRepository.save(alienware);
+            productRepository.save(macbook);
         }
-
-        /*
-        Product bicycle= new Product("bicycle",100.0,15);
-        Product unicycle= new Product("unicycle",100.0,15);
-        productRepository.save(bicycle);
-        productRepository.save(unicycle);
-        */
 
         System.out.println("Started in Bootstrap");
         System.out.println("Number of Products"+productRepository.count());
