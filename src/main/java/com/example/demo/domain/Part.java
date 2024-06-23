@@ -3,6 +3,7 @@ package com.example.demo.domain;
 import com.example.demo.validators.ValidDeletePart;
 
 import javax.persistence.*;
+import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
 import java.io.Serializable;
 import java.util.HashSet;
@@ -28,6 +29,9 @@ public abstract class Part implements Serializable {
     double price;
     @Min(value = 0, message = "Inventory value must be positive")
     int inv;
+    int minimum;
+    @Max(value = 100, message = "Inventory must not exceed 100")
+    int maximum;
 
     @ManyToMany
     @JoinTable(name="product_part", joinColumns = @JoinColumn(name="part_id"),
@@ -43,11 +47,13 @@ public abstract class Part implements Serializable {
         this.inv = inv;
     }
 
-    public Part(long id, String name, double price, int inv) {
+    public Part(long id, String name, double price, int inv, int minimum, int maximum) {
         this.id = id;
         this.name = name;
         this.price = price;
         this.inv = inv;
+        this.minimum = minimum;
+        this.maximum = maximum;
     }
 
     public long getId() {
@@ -81,6 +87,16 @@ public abstract class Part implements Serializable {
     public void setInv(int inv) {
         this.inv = inv;
     }
+
+    public int getMinimum() { return minimum; }
+
+    public void setMinimum(int minimum) { this.minimum = minimum; }
+
+    public int getMaximum() { return maximum; }
+
+    public void setMaximum(int maximum) { this.maximum = maximum; }
+
+    public boolean isInventoryValid() { return this.inv >= minimum && this.inv <= maximum; }
 
     public Set<Product> getProducts() {
         return products;

@@ -44,6 +44,8 @@ public class BootStrapData implements CommandLineRunner {
             motherboard.setCompanyName("Western Governors University");
             motherboard.setName("motherboard");
             motherboard.setInv(5);
+            motherboard.setMinimum(0);
+            motherboard.setMaximum(100);
             motherboard.setPrice(358.0);
             motherboard.setId(100L);
             outsourcedPartRepository.save(motherboard);
@@ -52,6 +54,8 @@ public class BootStrapData implements CommandLineRunner {
             privacyscreen.setCompanyName("Western Governors University");
             privacyscreen.setName("privacy screen");
             privacyscreen.setInv(5);
+            privacyscreen.setMinimum(0);
+            privacyscreen.setMaximum(100);
             privacyscreen.setPrice(20.0);
             privacyscreen.setId(200L);
             outsourcedPartRepository.save(privacyscreen);
@@ -60,6 +64,8 @@ public class BootStrapData implements CommandLineRunner {
             charger.setCompanyName("Western Governors University");
             charger.setName("charger");
             charger.setInv(5);
+            charger.setMinimum(0);
+            charger.setMaximum(100);
             charger.setPrice(18.0);
             charger.setId(300L);
             outsourcedPartRepository.save(charger);
@@ -68,6 +74,8 @@ public class BootStrapData implements CommandLineRunner {
             keyboard.setCompanyName("Western Governors University");
             keyboard.setName("keyboard");
             keyboard.setInv(5);
+            keyboard.setMinimum(0);
+            keyboard.setMaximum(100);
             keyboard.setPrice(67.0);
             keyboard.setId(400L);
             outsourcedPartRepository.save(keyboard);
@@ -76,6 +84,8 @@ public class BootStrapData implements CommandLineRunner {
             ssd.setCompanyName("Western Governors University");
             ssd.setName("ssd");
             ssd.setInv(5);
+            ssd.setMinimum(0);
+            ssd.setMaximum(100);
             ssd.setPrice(355.0);
             ssd.setId(500L);
             outsourcedPartRepository.save(ssd);

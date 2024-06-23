@@ -42,6 +42,13 @@ public class AddInhousePartController{
         if(theBindingResult.hasErrors()){
             return "InhousePartForm";
         }
+        else if (!part.isInventoryValid()) {
+            if (part.getInv() < part.getMinimum()) {
+                theBindingResult.rejectValue("inv", "error.part.inv.belowMinimum", "Value must be positive!");
+            } else if (part.getInv() > part.getMaximum()) {
+                theBindingResult.rejectValue("inv", "error.part.inv.aboveMaximum", "Value must not exceed 100!");
+            } return "InhousePartform";
+        }
         else{
         InhousePartService repo=context.getBean(InhousePartServiceImpl.class);
         InhousePart ip=repo.findById((int)part.getId());

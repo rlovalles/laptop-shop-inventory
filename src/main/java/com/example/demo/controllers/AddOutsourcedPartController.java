@@ -43,6 +43,13 @@ public class AddOutsourcedPartController {
         if(bindingResult.hasErrors()){
             return "OutsourcedPartForm";
         }
+        else if (part.isInventoryValid()) {
+            if (part.getInv() < part.getMinimum()) {
+                bindingResult.rejectValue("inv", "error.part.inv.belowMinimum", "Value must be positive!");
+            } else if (part.getInv() > part.getMaximum()) {
+                bindingResult.rejectValue("inv", "error.part.inv.aboveMaximum", "Value must not exceed 100!");
+            } return "OutsourcedPartForm";
+        }
         else{
         OutsourcedPartService repo=context.getBean(OutsourcedPartServiceImpl.class);
         OutsourcedPart op=repo.findById((int)part.getId());
