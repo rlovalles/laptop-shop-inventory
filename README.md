@@ -55,11 +55,10 @@ G. Modify the parts to track maximum and minimum inventory by doing the followin
    entity for maximum and minimum inventory. Modify the sample inventory to include the maximum and minimum fields. Add
    to the InhousePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the
    maximum and minimum values. Rename the file the persistent storage is saved to. Modify the code to enforce that the 
-   inventory is between or at the minimum and maximum value. 
-   File name: Part.java, line 31 - added int minimum
-   File name: Part.java, line 32 - added int maximum
-   File name: Part.java, line 50 - added int minimum and int maximum as parameters to the constructor
-   File name: Part.java, line 53-54 - added the new int minimum and int maximum fields to constructor
+   inventory is between or at the minimum and maximum value.
+   File name: Part.java, line 32-34 - added int minimum and private int maximum
+   File name: Part.java, line 44 - added int minimum and int maximum as parameters to the constructor
+   File name: Part.java, line 48-49 - added the new int minimum and int maximum fields in constructor
    File name: Part.java, line 89-95 - added getter and setter for both minimum and maximum fields
    File name: BootStrapData.java, line 47-48 - set the min and max inventory for motherboard
    File name: BootStrapData.java, line 57-58 - set the min and max inventory for privacy screen
@@ -68,7 +67,7 @@ G. Modify the parts to track maximum and minimum inventory by doing the followin
    File name: BootStrapData.java, line 87-88 - set the min and max inventory for ssd
    File name: InhousePartForm.html, line 24-25 - added text input so the user can set the minimum and max inventory
    File name: OutsourchedPartForm.html, line 25-26 - added text input so the user can set the minimum and max inventory
-   File name: mainscreen.html, line 40-41 - addded minimum and maximum product column headers to mainscreen
+   File name: mainscreen.html, line 40-41 - added minimum and maximum product column headers to mainscreen
    File name: mainscreen.html, line 50-51 - added minimum and maximum product table values to mainscreen
    File name: application.properties, line 6 - renamed the file to D287-Ovalles
    File name: Part.java, line 99 - added a method to check if inventory is between minimum and maximum inventory
@@ -89,6 +88,19 @@ H. Add validation for between or at the max and min fields. The validation must 
    File name: AddOutsourcedPartController.java, line 50 - used bindingResult to display error message when adding updating products or parts is greater than the maximum number in inventory
    File name: EnufPartsValidator.java, line 37 - added an if statement that would return false so as to ensure associated parts for the product wouldn't fall below the minimum inventory
    File name: ValidEnufParts.java, line 20 - fixed the error message to replace 'aren't' with 'are not' since apostrophe's do not show on localhost:8080
+   File name: AddInhousePartController.java, line 47 & 49 - updated error messages to state inventory cannot below or above maximum inventory
+   File name:AddOutsourcedPartController.java, line 48 & 50 - updated error messages to state inventory cannot be below or above maximum inventory
+   REVISION TO STEP H: 
+   File name: AddOutsourcedPartController.java, line 46 - updated the else if statement to just an if statement and added in a missing ! to accurately display error messages
+   File name: AddOutsourcedPartController.java, line 53 - removed the else bracket entirely
+   File name: AddInhousePartController.java, line 52 - removed the else bracket entirely
+   File name: AddInhousePartController.java, line 45 - updated the else if statement to just an if statement
+   File name: ValidEnufParts.java, line 20 - added onto error message indicating part inventory would be less than the minimum inventory
+   File name: Part.java, line 32 & 34 - added private to int minimum and int maximum
+   File name: Part.java, line 44 - added in the int minimum, int maximum as parameters to the constructor
+   File name: Part.java, line 52 - removed the int minimum and int maximum parameters from the constructor
+   File name: Part.java, line 48-49 - added int minimum and int maximum to the constructor fields
+   File name: Part.java, line 57-58 - removed the int minimum and int maximum from the constructor fields
 
 I. Add at least two unit tests for the maximum and minimum fields to PartTest class in the test package. 
    File name: PartTest.java, line 160-167 - created first unit test for the maximum field

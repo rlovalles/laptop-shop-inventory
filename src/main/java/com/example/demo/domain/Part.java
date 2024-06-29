@@ -29,9 +29,9 @@ public abstract class Part implements Serializable {
     double price;
     @Min(value = 0, message = "Inventory value must be positive")
     int inv;
-    int minimum;
-    @Max(value = 100, message = "Inventory must not exceed 100")
-    int maximum;
+    private int minimum;
+    @Max(value = 100, message = "Inventory value must not exceed 100!")
+    private int maximum;
 
     @ManyToMany
     @JoinTable(name="product_part", joinColumns = @JoinColumn(name="part_id"),
@@ -41,19 +41,19 @@ public abstract class Part implements Serializable {
     public Part() {
     }
 
-    public Part(String name, double price, int inv) {
-        this.name = name;
-        this.price = price;
-        this.inv = inv;
-    }
-
-    public Part(long id, String name, double price, int inv, int minimum, int maximum) {
-        this.id = id;
+    public Part(String name, double price, int inv, int minimum, int maximum) {
         this.name = name;
         this.price = price;
         this.inv = inv;
         this.minimum = minimum;
         this.maximum = maximum;
+    }
+
+    public Part(long id, String name, double price, int inv) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.inv = inv;
     }
 
     public long getId() {
