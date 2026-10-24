@@ -41,7 +41,7 @@ public class BootStrapData implements CommandLineRunner {
 
         if (outsourcedPartRepository.count() == 0) {
             OutsourcedPart motherboard = new OutsourcedPart();
-            motherboard.setCompanyName("Western Governors University");
+            motherboard.setCompanyName("ASUS");
             motherboard.setName("motherboard");
             motherboard.setInv(5);
             motherboard.setMinimum(0);
@@ -51,7 +51,7 @@ public class BootStrapData implements CommandLineRunner {
             outsourcedPartRepository.save(motherboard);
 
             OutsourcedPart privacyscreen = new OutsourcedPart();
-            privacyscreen.setCompanyName("Western Governors University");
+            privacyscreen.setCompanyName("3M");
             privacyscreen.setName("privacy screen");
             privacyscreen.setInv(5);
             privacyscreen.setMinimum(0);
@@ -61,7 +61,7 @@ public class BootStrapData implements CommandLineRunner {
             outsourcedPartRepository.save(privacyscreen);
 
             OutsourcedPart charger = new OutsourcedPart();
-            charger.setCompanyName("Western Governors University");
+            charger.setCompanyName("Anker");
             charger.setName("charger");
             charger.setInv(5);
             charger.setMinimum(0);
@@ -71,7 +71,7 @@ public class BootStrapData implements CommandLineRunner {
             outsourcedPartRepository.save(charger);
 
             OutsourcedPart keyboard = new OutsourcedPart();
-            keyboard.setCompanyName("Western Governors University");
+            keyboard.setCompanyName("Logitech");
             keyboard.setName("keyboard");
             keyboard.setInv(5);
             keyboard.setMinimum(0);
@@ -81,7 +81,7 @@ public class BootStrapData implements CommandLineRunner {
             outsourcedPartRepository.save(keyboard);
 
             OutsourcedPart ssd = new OutsourcedPart();
-            ssd.setCompanyName("Western Governors University");
+            ssd.setCompanyName("Samsung");
             ssd.setName("ssd");
             ssd.setInv(5);
             ssd.setMinimum(0);
