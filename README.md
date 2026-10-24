@@ -27,7 +27,7 @@ The H2 database is saved to your home folder, so data sticks around between runs
 
 ## Screenshots
 
-![Main screen](screenshots/main.png)
-![About page](screenshots/about.png)
-![Validation error](screenshots/validation.png)
-![Purchase confirmation](screenshots/purchase.png)
+![Main screen](screenshots/laptop-shop-mainscreen.png)
+![About page](screenshots/laptop-shop-about.png)
+![Validation error](screenshots/laptop-shop-validation-error.png)
+![Purchase confirmation](screenshots/laptop-buy-now.png)
